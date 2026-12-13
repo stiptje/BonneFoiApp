@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bonne Foi — méditation poétique</title>
+  <meta name="description" content="La liturgie du jour et un poème chrétien pour la méditer.">
+  <meta name="theme-color" content="#1f2a4d">
+  <meta name="apple-mobile-web-app-title" content="Bonne Foi">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Bonne Foi</h1>
+    <p>La Parole du jour, en poésie</p>
+  </header>
+
+  <main>
+    <section id="view-today">
+      <nav class="dates" aria-label="Choisir le jour">
+        <button id="prev" type="button">‹ Veille</button>
+        <input id="date" type="date" aria-label="Date">
+        <button id="next" type="button">Lendemain ›</button>
+      </nav>
+      <button id="today" type="button" class="link" hidden>Revenir à aujourd’hui</button>
+
+      <div id="liturgy" class="liturgy">
+        <h2 id="day-name"></h2>
+        <p id="day-sub"></p>
+      </div>
+
+      <article class="card">
+        <h3>1. Lire</h3>
+        <p id="status" role="status"></p>
+        <select id="mass" aria-label="Choisir la messe" hidden></select>
+        <div id="readings"></div>
+        <p class="credit">Textes liturgiques © AELF, <a href="https://www.aelf.org" target="_blank" rel="noopener">aelf.org</a></p>
+      </article>
+
+      <article class="card">
+        <h3>2. Contempler</h3>
+        <p id="why" class="why"></p>
+        <div id="poem"></div>
+        <div class="actions">
+          <button id="fav" type="button">♡ Garder ce poème</button>
+          <button id="other" type="button">↻ Un autre poème</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>3. Méditer</h3>
+        <label for="note">Quelle parole ou quel vers vous accompagne aujourd’hui ?</label>
+        <textarea id="note" rows="7" placeholder="Écrivez librement…"></textarea>
+        <p id="saved" role="status" class="credit"></p>
+      </article>
+    </section>
+
+    <section id="view-journal" hidden>
+      <article class="card">
+        <h3>Mes méditations</h3>
+        <div id="notes"></div>
+      </article>
+      <article class="card">
+        <h3>Mes poèmes gardés</h3>
+        <div id="favorites"></div>
+      </article>
+    </section>
+
+    <section id="view-settings" hidden>
+      <article class="card">
+        <h3>Taille du texte</h3>
+        <div class="actions">
+          <button id="smaller" type="button">A− Plus petit</button>
+          <button id="bigger" type="button">A+ Plus grand</button>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Calendrier liturgique</h3>
+        <select id="zone" aria-label="Calendrier liturgique">
+          <option value="belgique">Belgique</option>
+          <option value="france">France</option>
+          <option value="suisse">Suisse</option>
+          <option value="luxembourg">Luxembourg</option>
+          <option value="canada">Canada</option>
+          <option value="afrique">Afrique</option>
+          <option value="romain">Calendrier romain général</option>
+        </select>
+      </article>
+      <article class="card">
+        <h3>Sauvegarde</h3>
+        <p>Vos méditations et poèmes gardés restent sur cet appareil. Faites une copie de temps en temps.</p>
+        <div class="actions">
+          <button id="export" type="button">⬇ Sauvegarder mes données</button>
+          <button id="import" type="button">⬆ Restaurer une sauvegarde</button>
+        </div>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <p id="backup-status" role="status"></p>
+      </article>
+      <article class="card">
+        <h3>Installer l’application</h3>
+        <button id="install" type="button" hidden>📲 Installer sur cet appareil</button>
+        <p><strong>iPhone / iPad :</strong> ouvrez cette page dans Safari, touchez le bouton Partager, puis « Sur l’écran d’accueil ».</p>
+        <p><strong>Android :</strong> ouvrez cette page dans Chrome, touchez le menu ⋮, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p>
+      </article>
+      <p class="credit">Poèmes du domaine public, tirés de <a href="https://fr.wikisource.org" target="_blank" rel="noopener">Wikisource</a> (CC BY-SA). Lectures : AELF.</p>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Menu principal">
+    <button type="button" data-view="today" aria-current="page">✝<span>Aujourd’hui</span></button>
+    <button type="button" data-view="journal">✎<span>Mon carnet</span></button>
+    <button type="button" data-view="settings">⚙<span>Réglages</span></button>
+  </nav>
+
+  <script src="match.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
