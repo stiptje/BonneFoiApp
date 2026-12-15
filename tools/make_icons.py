@@ -2,7 +2,7 @@
 """Dessine les icônes (croix dorée sur un livre ouvert) sans aucune bibliothèque."""
 import pathlib, struct, zlib
 
-BG, GOLD, PAGE = (31, 42, 77), (217, 184, 108), (247, 242, 231)
+BG, GOLD, PAGE = (110, 31, 46), (238, 190, 160), (250, 245, 238)
 # coordonnées sur 100 ; le dessin reste dans la zone sûre des icônes « maskable »
 SHAPES = [
     (GOLD, [(46, 19), (54, 19), (54, 60), (46, 60)]),

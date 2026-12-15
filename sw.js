@@ -2,7 +2,8 @@
 // Les lectures AELF sont mises de côté par app.js (cache « lectures »).
 const CACHE = 'application';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'match.js', 'poems.json', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+  'fonts/literata-latin-400-normal.woff2', 'fonts/literata-latin-400-italic.woff2', 'fonts/literata-latin-600-normal.woff2',
+  'fonts/cormorant-garamond-latin-700-normal.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();

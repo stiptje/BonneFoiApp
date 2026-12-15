@@ -1,23 +1,30 @@
+@font-face { font-family: "Literata"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/literata-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/literata-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/literata-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2"); }
 :root {
-  --bg: #f7f2e7; --card: #fffdf8; --ink: #23201c; --soft: #6a6257; --line: #ddd2bd;
-  --brand: #1f2a4d; --on-brand: #fff; --accent: #8a6a1f; --liturgy: #8a6a1f;
+  --bg: #faf5ee; --card: #fffcf7; --ink: #2b2220; --soft: #6f5f58; --line: #e6d8cb;
+  --brand: #6e1f2e; --on-brand: #fff; --accent: #9a4a32; --liturgy: #9a4a32;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --display: "Cormorant Garamond", "Literata", Georgia, serif;
   --size: 20px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #15161c; --card: #1e2029; --ink: #efe9dd; --soft: #b3aa9a; --line: #393b47;
-    --brand: #d9c189; --on-brand: #15161c; --accent: #d9c189; color-scheme: dark; }
+  :root { --bg: #1b1416; --card: #261c1f; --ink: #f3e9e4; --soft: #bfaea8; --line: #43333a;
+    --brand: #eeb4a6; --on-brand: #1b1416; --accent: #eeb4a6; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { font-size: var(--size); }
 body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.65;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-family: var(--body);
   padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 header { text-align: center; padding: calc(1rem + env(safe-area-inset-top)) 1rem 0.5rem; }
-h1 { margin: 0; font-size: 1.8rem; color: var(--brand); letter-spacing: 0.02em; }
+h1 { margin: 0; font-family: var(--display); font-size: 2.4rem; line-height: 1.1; color: var(--brand); letter-spacing: 0.03em; }
 header p { margin: 0; color: var(--soft); font-style: italic; }
 main { max-width: 36rem; margin: 0 auto; padding: 0 0.8rem; }
+h1, h2, h3, .poem-title { font-variant-numeric: lining-nums; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button, input[type="date"], select { min-height: 48px; border: 2px solid var(--brand); border-radius: 10px;
   background: var(--card); padding: 0.4rem 0.9rem; }
@@ -30,17 +37,17 @@ button:hover { background: var(--brand); color: var(--on-brand); }
 .dates input { flex-basis: 100%; order: -1; text-align: center; }
 .liturgy { text-align: center; margin: 1rem 0; padding: 0.8rem; border-top: 5px solid var(--liturgy);
   border-bottom: 1px solid var(--line); }
-.liturgy h2 { margin: 0; font-size: 1.25rem; line-height: 1.35; }
+.liturgy h2 { margin: 0; font-family: var(--display); font-size: 1.6rem; line-height: 1.25; }
 .liturgy p { margin: 0.2rem 0 0; color: var(--soft); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; margin: 1rem 0; }
-.card h3 { margin: 0 0 0.6rem; color: var(--accent); font-size: 1.15rem; }
+.card h3 { margin: 0 0 0.6rem; font-family: var(--display); color: var(--accent); font-size: 1.5rem; line-height: 1.2; }
 details { border-top: 1px solid var(--line); }
 summary { cursor: pointer; padding: 0.7rem 0; font-weight: 600; min-height: 48px; }
 details h4 { margin: 0.3rem 0; font-style: italic; }
 .ref { color: var(--soft); font-weight: normal; }
 .why { color: var(--soft); font-style: italic; margin-top: 0; }
-.poem-title { margin: 0; font-size: 1.2rem; }
-.poem-author { margin: 0 0 1rem; color: var(--soft); }
+.poem-title { margin: 0; font-family: var(--display); font-size: 1.7rem; line-height: 1.2; }
+.poem-author { margin: 0 0 1rem; color: var(--soft); font-style: italic; }
 .poem-text { white-space: pre-wrap; overflow-wrap: break-word; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
 .actions button { flex: 1 1 11rem; }
